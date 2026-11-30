@@ -27,7 +27,8 @@ import os.cube.design.Type
  * «Ещё» (§4.2): every launchable app not on the home row. SECTION «ЕЩЁ» (the scale shock) with
  * its count, a 6-column grid of Ø96 circles without captions — the focused name goes to the
  * Readout at the bottom. Recents are the first row when there are any. Scrolls by whole rows.
- * Icons: the app's monochrome adaptive layer tinted INK, else a two-letter DOT S monogram.
+ * Icons: the app's monochrome adaptive layer tinted INK; else a one-colour silhouette of its real
+ * logo (MonoIcon); a two-letter DOT S monogram only when the app has no usable icon at all.
  */
 class AllAppsActivity : Activity() {
     private class Entry(val pkg: String, val name: String, val mono: Drawable?)
@@ -38,7 +39,15 @@ class AllAppsActivity : Activity() {
         private const val GRID_TOP = 196        // clip top; first row's circles at y208
         private const val VISIBLE_ROWS = 3
         private fun cx(col: Int) = 160 + 192 * col
+        /** Apps whose own logo reads as a bare play triangle: a clearer glyph from our set. */
+        private val GLYPH_FOR = mapOf(
+            "com.android.vending" to os.cube.design.R.drawable.g_store,                  // Google Play: a bag
+            "org.liskovsoft.androidtv.rukeyboard" to os.cube.design.R.drawable.g_keyboard, // LeanKeyboard
+        )
     }
+
+    /** Our 24-grid glyphs fill their box; monochrome art sits in the inner 2/3: inset to match. */
+    private fun glyph(res: Int): Drawable? = getDrawable(res)?.mutate()?.let { android.graphics.drawable.InsetDrawable(it, 0.2f) }
 
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var root: FrameLayout
@@ -123,8 +132,9 @@ class AllAppsActivity : Activity() {
                 val hit = AppIndex.byPkg[pkg]?.takeIf { it.stamp == stamp && stamp != 0L && (it.mono != null || !it.hasMono) }
                 if (hit != null) Entry(pkg, hit.name, hit.mono?.newDrawable())
                 else {
-                    val raw = if (Build.VERSION.SDK_INT >= 33) ri.loadIcon(pm) else null
-                    val mono = if (Build.VERSION.SDK_INT >= 33 && raw is AdaptiveIconDrawable) raw.monochrome else null
+                    val raw = runCatching { ri.loadIcon(pm) }.getOrNull()
+                    val mono = (if (Build.VERSION.SDK_INT >= 33 && raw is AdaptiveIconDrawable) raw.monochrome else null)
+                        ?: raw?.let { MonoIcon.of(resources, it) }
                     val name = ri.loadLabel(pm).toString()
                     AppIndex.byPkg[pkg] = AppIndex.Item(stamp, name, mono?.constantState, mono != null)
                     Entry(pkg, name, mono)
@@ -150,7 +160,7 @@ class AllAppsActivity : Activity() {
         rows.forEachIndexed { r, chunk ->
             val row = chunk.mapIndexed { col, e ->
                 val info = FocusInfo(Contour.Circle(Px(CIRCLE / 2 + 8), 36), e.name, { if (recent.isNotEmpty() && r == 0) "НЕДАВНЕЕ" else "[ OK — ОТКРЫТЬ ]" })
-                val icon: Drawable = e.mono?.mutate() ?: Glyphs.dotS(Glyphs.monogram(e.name))
+                val icon: Drawable = GLYPH_FOR[e.pkg]?.let { glyph(it) } ?: e.mono?.mutate() ?: Glyphs.dotS(Glyphs.monogram(e.name))
                 // the monochrome layer keeps its art in the inner 2/3 of a 108 dp canvas: draw it large
                 val tile = AppCircle(this, icon, Px(CIRCLE * 0.86f), info).apply {
                     id = View.generateViewId()
