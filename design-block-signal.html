@@ -1,0 +1,408 @@
+<title>StonedTV BLOCK / SIGNAL</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wdth,wght@75..100,500..900&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Unbounded:wght@700;800&family=Dela+Gothic+One&family=Rubik+Mono+One&family=Russo+One&family=Geist+Mono:wght@400;500;700&family=Geist:wght@400;600&display=swap">
+<style>
+/* Layout: one long sheet — thesis, TV night, TV day, phone, the rules. Screens are drawn at 1280×720 in --u units so they scale. */
+:root{
+  --ground:#111214; --panel:#1C1D20; --panel2:#27282C; --rule:#36373C;
+  --ink:#F1F1EC; --ink2:#9C9DA1; --chip:#CBCCC7;
+  --signal:#D6F53F; --on-signal:#0C0D0E;
+  /* app blocks */
+  --c-yt:#FF4B2B; --c-sp:#22E3A0; --c-kino:#8C6BFF; --c-anime:#FF5DA8; --c-games:#3E7CFF; --c-web:#FF9F1C; --c-air:#4CD6FF;
+  --display:"Sofia Sans Extra Condensed","Russo One",system-ui,sans-serif; --ds:1.3; --dw:900; --dx:100%;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --body:"Geist",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--ground);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--ink2)}
+h1,h2{font-family:var(--display);font-stretch:var(--dx);font-weight:var(--dw);text-transform:uppercase;line-height:.92;margin:0;text-wrap:balance}
+h1{font-size:calc(clamp(44px,9vw,112px) * var(--ds))}
+h2{font-size:calc(clamp(28px,4vw,44px) * var(--ds))}
+p{margin:0;max-width:65ch;color:var(--ink2)} p b{color:var(--ink);font-weight:600}
+section{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+/* thesis */
+.thesis{display:grid;grid-template-columns:1.1fr 1fr;border:1px solid var(--rule)}
+.thesis .a{background:var(--signal);color:var(--on-signal);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative}
+.thesis .a .mono{color:var(--on-signal)}
+.thesis .b{padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--panel)}
+.thesis .notch{position:absolute;right:-22px;top:50%;width:44px;height:44px;margin-top:-22px;background:var(--on-signal);display:grid;place-items:center;z-index:2}
+.thesis .notch i{width:16px;height:16px;background:var(--signal)}
+@media (max-width:720px){.thesis{grid-template-columns:1fr}.thesis .notch{display:none}}
+
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.sw{flex:1 1 92px;min-width:0;height:84px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#0C0D0E}
+.sw.dark{color:var(--ink)}
+
+/* TV screen */
+.tv{container-type:inline-size;width:100%;max-width:100%;aspect-ratio:16/9;border:1px solid var(--rule);overflow:hidden}
+.scr{--u:calc(100cqw/1280);position:relative;width:100%;height:100%;background:var(--g);color:var(--i);font-family:var(--mono)}
+.scr.night{--g:#111214;--p:#1C1D20;--p2:#27282C;--i:#F1F1EC;--i2:#8E8F93;--r:#2E2F33}
+.scr.day{--g:#E3E3DE;--p:#F2F2EE;--p2:#D3D3CD;--i:#0E0F10;--i2:#6A6B6E;--r:#C9C9C3}
+.abs{position:absolute}
+.u-mono{font-size:calc(var(--u)*13);letter-spacing:.08em;text-transform:uppercase}
+.cross{position:absolute;width:calc(var(--u)*14);height:calc(var(--u)*14)}
+.cross::before,.cross::after{content:"";position:absolute;background:var(--i2)}
+.cross::before{left:50%;top:0;bottom:0;width:calc(var(--u)*1.5);transform:translateX(-50%)}
+.cross::after{top:50%;left:0;right:0;height:calc(var(--u)*1.5);transform:translateY(-50%)}
+
+.topbar{left:calc(var(--u)*48);right:calc(var(--u)*48);top:calc(var(--u)*32);height:calc(var(--u)*36);display:flex;align-items:center;gap:calc(var(--u)*10)}
+.mark{font-family:var(--display);font-weight:var(--dw);font-stretch:var(--dx);font-size:calc(calc(var(--u)*22) * var(--ds));letter-spacing:.01em}
+.chip{height:calc(var(--u)*26);padding:0 calc(var(--u)*9);display:inline-flex;align-items:center;gap:calc(var(--u)*6);background:var(--p2);color:var(--i);font-size:calc(var(--u)*12);letter-spacing:.08em;text-transform:uppercase}
+.chip.light{background:var(--chip);color:#0C0D0E}
+.chip.sig{background:var(--signal);color:var(--on-signal)}
+.chip .sq{width:calc(var(--u)*8);height:calc(var(--u)*8);background:currentColor}
+.sp{flex:1}
+
+.clock{left:calc(var(--u)*44);top:calc(var(--u)*92);font-family:var(--display);font-weight:var(--dw);font-stretch:var(--dx);font-size:calc(calc(var(--u)*176) * var(--ds));line-height:.85;letter-spacing:-.01em}
+.dateline{left:calc(var(--u)*48);top:calc(var(--u)*262);display:flex;gap:calc(var(--u)*18);color:var(--i2)}
+.dateline b{color:var(--i);font-weight:500}
+.code{left:calc(var(--u)*48);top:calc(var(--u)*296);display:flex;gap:calc(var(--u)*2);height:calc(var(--u)*14);align-items:stretch}
+.code i{background:var(--i);display:block}
+
+/* continue block */
+.cont{left:calc(var(--u)*640);top:calc(var(--u)*100);width:calc(var(--u)*592);height:calc(var(--u)*212);display:grid;grid-template-columns:1fr calc(var(--u)*212)}
+.cont .l{background:var(--signal);color:var(--on-signal);padding:calc(var(--u)*20);display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.cont .l .ttl{font-family:var(--display);font-weight:var(--dw);font-stretch:var(--dx);font-size:calc(calc(var(--u)*46) * var(--ds));line-height:.92;text-transform:uppercase}
+.cont .r{background:var(--p);position:relative;overflow:hidden}
+.cont .r .art{position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 calc(var(--u)*10),rgba(0,0,0,.18) calc(var(--u)*10) calc(var(--u)*11)),
+  linear-gradient(160deg,#FF5DA8 0 38%,#2B1A3A 38% 100%)}
+.cont .r .tag{position:absolute;left:calc(var(--u)*12);bottom:calc(var(--u)*12)}
+.cont .notch{position:absolute;right:calc(var(--u)*-18);top:50%;width:calc(var(--u)*36);height:calc(var(--u)*36);margin-top:calc(var(--u)*-18);background:var(--on-signal);z-index:2;display:grid;place-items:center}
+.cont .notch i{width:calc(var(--u)*12);height:calc(var(--u)*12);border-left:calc(var(--u)*12) solid var(--signal);border-top:calc(var(--u)*7) solid transparent;border-bottom:calc(var(--u)*7) solid transparent;width:0;height:0}
+.seg{display:flex;gap:calc(var(--u)*3);height:calc(var(--u)*10)}
+.seg i{flex:1;background:currentColor;opacity:.22}.seg i.on{opacity:1}
+.more{left:calc(var(--u)*640);top:calc(var(--u)*324);width:calc(var(--u)*592);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*8)}
+.mini{background:var(--p);height:calc(var(--u)*56);padding:0 calc(var(--u)*14);display:flex;align-items:center;gap:calc(var(--u)*12)}
+.mini .k{width:calc(var(--u)*10);height:calc(var(--u)*28)}
+.mini .t{font-family:var(--display);font-weight:var(--dw);font-stretch:var(--dx);font-size:calc(calc(var(--u)*19) * var(--ds));text-transform:uppercase;color:var(--i);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .s{color:var(--i2);font-size:calc(var(--u)*11);letter-spacing:.08em;text-transform:uppercase}
+
+/* app blocks */
+.apps{left:calc(var(--u)*48);right:calc(var(--u)*48);top:calc(var(--u)*420);height:calc(var(--u)*196);display:grid;grid-template-columns:repeat(7,1fr);gap:calc(var(--u)*8)}
+.app{position:relative;background:var(--p);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--u)*14);color:var(--i)}
+.app .idx{display:flex;justify-content:space-between;align-items:flex-start}
+.app .sq{width:calc(var(--u)*22);height:calc(var(--u)*22);background:var(--c)}
+.app .n{font-size:calc(var(--u)*12);letter-spacing:.08em;color:var(--i2)}
+.app svg{width:calc(var(--u)*52);height:calc(var(--u)*52)}
+.app .nm{font-family:var(--display);font-weight:var(--dw);font-stretch:var(--dx);font-size:calc(calc(var(--u)*25) * var(--ds));text-transform:uppercase;line-height:1}
+.app .sb{font-size:calc(var(--u)*11);letter-spacing:.08em;text-transform:uppercase;color:var(--i2);margin-top:calc(var(--u)*4)}
+.app.f{background:var(--c);color:#0C0D0E;transform:translateY(calc(var(--u)*-14));height:calc(100% + var(--u)*14)}
+.app.f .n,.app.f .sb{color:#0C0D0E}.app.f .sq{background:#0C0D0E}
+/* reticle brackets on focus */
+.app.f::before,.app.f::after{content:"";position:absolute;width:calc(var(--u)*16);height:calc(var(--u)*16);border:calc(var(--u)*3) solid var(--i)}
+.app.f::before{left:calc(var(--u)*-9);top:calc(var(--u)*-9);border-right:0;border-bottom:0}
+.app.f::after{right:calc(var(--u)*-9);bottom:calc(var(--u)*-9);border-left:0;border-top:0}
+
+.foot{left:0;right:0;bottom:0;height:calc(var(--u)*56);background:var(--p);border-top:calc(var(--u)*1) solid var(--r);display:flex;align-items:center;gap:calc(var(--u)*22);padding:0 calc(var(--u)*48)}
+.key{display:inline-flex;align-items:center;gap:calc(var(--u)*8);color:var(--i)}
+.key kbd{font:inherit;min-width:calc(var(--u)*24);height:calc(var(--u)*22);padding:0 calc(var(--u)*5);display:inline-grid;place-items:center;background:var(--i);color:var(--g);font-size:calc(var(--u)*11)}
+.plate{height:calc(var(--u)*32);padding:0 calc(var(--u)*14);display:inline-flex;align-items:center;background:var(--p2);color:var(--i)}
+
+/* phone */
+.phones{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.phone{width:300px;max-width:100%;aspect-ratio:300/640;background:#111214;border:1px solid var(--rule);position:relative;display:flex;flex-direction:column;padding:14px;gap:10px;container-type:inline-size}
+.ph-head{background:var(--signal);color:var(--on-signal);padding:12px;display:flex;flex-direction:column;gap:10px}
+.ph-head .mono{color:var(--on-signal);font-size:10px}
+.ph-head .dev{font-family:var(--display);font-weight:var(--dw);font-stretch:var(--dx);font-size:calc(30px * var(--ds));line-height:.9;text-transform:uppercase}
+.ph-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ph-app{height:52px;background:var(--panel);display:flex;flex-direction:column;justify-content:space-between;padding:6px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink2);text-transform:uppercase}
+.ph-app i{width:10px;height:10px;background:var(--c);display:block}
+.pad{flex:1;display:grid;grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:1fr 1.15fr 1fr;gap:6px;min-height:0}
+.pad div{background:var(--panel);display:grid;place-items:center;color:var(--ink);font-family:var(--mono);font-size:16px}
+.pad .ok{background:var(--signal);color:var(--on-signal);font-family:var(--display);font-weight:var(--dw);font-size:calc(26px * var(--ds));font-stretch:var(--dx)}
+.pad .pressed{background:var(--ink);color:#0C0D0E}
+.pad .e{background:transparent}
+.ph-bar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px}
+.ph-bar div{height:48px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.ph-bar .mic{background:var(--c-yt);color:#0C0D0E;font-weight:700}
+.ph-vol{display:flex;gap:6px}
+.ph-vol div{flex:1;height:40px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.ic{display:grid;grid-template-columns:1fr 1fr;gap:4px;min-width:0}
+.ic .mono{grid-column:1/-1;padding-top:4px}
+.ic-a,.ic-b{aspect-ratio:1;display:grid;place-items:center}
+.ic-a{background:var(--panel);color:var(--ink)}.ic-b{background:var(--c);color:#0C0D0E}
+.ic svg{width:52%;height:52%}
+.fonts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px}
+.fc{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;border:2px solid transparent;color:var(--ink)}
+.fc .fs{text-transform:uppercase;line-height:.95;overflow-wrap:anywhere}
+.fc .fd{color:var(--ink2);font-size:14px}
+.fc.on{border-color:var(--signal)} .fc.on .mono{color:var(--signal)}
+.fc:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.rule{background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:4px solid var(--k)}
+.rule h3{margin:0;font-family:var(--display);font-weight:var(--dw);font-stretch:var(--dx);font-size:calc(20px * var(--ds));text-transform:uppercase}
+.rule p{font-size:14px}
+.typo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.typo div{background:var(--panel);padding:18px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.src{display:flex;flex-direction:column;gap:6px}
+.src a{color:var(--ink);text-decoration-color:var(--signal);text-underline-offset:3px}
+.src a:focus-visible,a:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+
+<div class="wrap">
+
+<header class="thesis">
+  <div class="a">
+    <span class="mono">StonedTV_OS · Ataraxia · направление 03</span>
+    <h1>Block /<br>Signal</h1>
+    <span class="mono">из монохрома Nothing в цветные блоки Marathon</span>
+    <div class="notch" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="b">
+    <span class="mono">тезис</span>
+    <p><b>Цвет стал материалом.</b> Каждое приложение — сплошной цветной блок, а не кружок с иконкой. В покое блоки графитовые и держат только цветную метку. В фокусе блок целиком заливается своим цветом и ловит рамку-прицел.</p>
+    <p><b>Лайм — один системный сигнал.</b> Им отмечено главное действие экрана: «Продолжить» на ТВ, OK на пульте. Больше нигде.</p>
+    <p><b>Без «fontslop».</b> Главную претензию игроков к меню Marathon — два десятка сочетаний шрифтов на одном экране — не берём. У нас два семейства и четыре размера.</p>
+  </div>
+</header>
+
+<section>
+  <div class="cap"><h2>Палитра</h2><span class="mono">графит + 7 блоков + сигнал</span></div>
+  <div class="swatches">
+    <div class="sw" style="background:var(--signal)"><span>сигнал</span><span>#D6F53F</span></div>
+    <div class="sw" style="background:var(--c-yt)"><span>YouTube</span><span>#FF4B2B</span></div>
+    <div class="sw" style="background:var(--c-sp)"><span>Spotify</span><span>#22E3A0</span></div>
+    <div class="sw" style="background:var(--c-kino)"><span>Кино</span><span>#8C6BFF</span></div>
+    <div class="sw" style="background:var(--c-anime)"><span>Аниме</span><span>#FF5DA8</span></div>
+    <div class="sw" style="background:var(--c-games)"><span>Игры</span><span>#3E7CFF</span></div>
+    <div class="sw" style="background:var(--c-web)"><span>Браузер</span><span>#FF9F1C</span></div>
+    <div class="sw" style="background:var(--c-air)"><span>AirPlay</span><span>#4CD6FF</span></div>
+    <div class="sw dark" style="background:#1C1D20;border:1px solid var(--rule)"><span>панель</span><span>#1C1D20</span></div>
+    <div class="sw" style="background:var(--chip)"><span>метка</span><span>#CBCCC7</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="cap"><h2>ТВ · ночь</h2><span class="mono">фокус на YouTube · 1280×720</span></div>
+  <div class="tv"><div class="scr night">
+    <span class="cross" style="left:calc(var(--u)*20);top:calc(var(--u)*20)"></span>
+    <span class="cross" style="right:calc(var(--u)*20);top:calc(var(--u)*20)"></span>
+    <span class="cross" style="left:calc(var(--u)*602);top:calc(var(--u)*370)"></span>
+    <div class="abs topbar u-mono">
+      <span class="mark">STONEDTV_OS</span><span class="chip light">unit 01</span>
+      <span class="sp"></span>
+      <span class="chip"><span class="sq"></span>сеть</span>
+      <span class="chip">колонки · 64%</span>
+      <span class="chip sig">сон 01:30</span>
+    </div>
+    <div class="abs clock">22:47</div>
+    <div class="abs dateline u-mono"><span><b>ВС</b> 30 НОЯ</span><span>БАНГКОК <b>+27°</b> ясно</span></div>
+    <div class="abs code" aria-hidden="true">
+      <i style="width:calc(var(--u)*3)"></i><i style="width:calc(var(--u)*1)"></i><i style="width:calc(var(--u)*5)"></i><i style="width:calc(var(--u)*1)"></i><i style="width:calc(var(--u)*2)"></i><i style="width:calc(var(--u)*6)"></i><i style="width:calc(var(--u)*1)"></i><i style="width:calc(var(--u)*3)"></i><i style="width:calc(var(--u)*1)"></i><i style="width:calc(var(--u)*4)"></i><i style="width:calc(var(--u)*1)"></i><i style="width:calc(var(--u)*2)"></i>
+      <span class="u-mono" style="margin-left:calc(var(--u)*10);color:var(--i2)">192.168.1.52 · 7 прил · 412 МБ свободно</span>
+    </div>
+
+    <div class="abs cont">
+      <div class="l">
+        <div class="u-mono" style="display:flex;justify-content:space-between"><span>▮ продолжить</span><span>аниме · 18:40 / 24:00</span></div>
+        <div class="ttl">Trigun Stampede<br>серия 07</div>
+        <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="notch"><i></i></div>
+      </div>
+      <div class="r"><div class="art"></div><span class="tag chip light u-mono">AniLiberty</span></div>
+    </div>
+    <div class="abs more">
+      <div class="mini"><span class="k" style="background:var(--c-sp)"></span><div style="min-width:0"><div class="t">Экзорцист</div><div class="s">Spotify · сейчас · 1:12 / 3:40</div></div></div>
+      <div class="mini"><span class="k" style="background:var(--c-yt)"></span><div style="min-width:0"><div class="t">Как устроен проектор</div><div class="s">YouTube · 12:40 / 24:00</div></div></div>
+    </div>
+
+    <div class="abs apps">
+      <div class="app f" style="--c:var(--c-yt)"><div class="idx"><span class="sq"></span><span class="n">01</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6,7.2c-0.2,-0.9 -0.9,-1.6 -1.8,-1.8C18.2,5 12,5 12,5s-6.2,0 -7.8,0.4c-0.9,0.2 -1.6,0.9 -1.8,1.8C2,8.8 2,12 2,12s0,3.2 0.4,4.8c0.2,0.9 0.9,1.6 1.8,1.8C5.8,19 12,19 12,19s6.2,0 7.8,-0.4c0.9,-0.2 1.6,-0.9 1.8,-1.8 0.4,-1.6 0.4,-4.8 0.4,-4.8s0,-3.2 -0.4,-4.8zM10,15V9l5.2,3L10,15z" fill="currentColor"/></svg>
+        <div><div class="nm">YouTube</div><div class="sb">SmartTube · без рекламы</div></div></div>
+      <div class="app" style="--c:var(--c-sp)"><div class="idx"><span class="sq"></span><span class="n">02</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.2,9.4C9.9,8.1 14.4,8.4 17.9,10.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7,12.7C10.1,11.8 13.7,12 16.6,13.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7.8,15.8C10.3,15.1 13,15.3 15.3,16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <div><div class="nm">Spotify</div><div class="sb">музыка</div></div></div>
+      <div class="app" style="--c:var(--c-kino)"><div class="idx"><span class="sq"></span><span class="n">03</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4zM20,18H4V10h16v8z" fill="currentColor"/></svg>
+        <div><div class="nm">Кино</div><div class="sb">фильмы · сериалы</div></div></div>
+      <div class="app" style="--c:var(--c-anime)"><div class="idx"><span class="sq"></span><span class="n">04</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z M10.3,6h3.4l4.1,12h-3.1l-0.8,-2.5h-3.8l-0.8,2.5H6.2z M12,9.6l-1.15,3.6h2.3z" fill="currentColor" fill-rule="evenodd"/><path d="M20.2,0.6l0.75,1.65 1.65,0.75 -1.65,0.75 -0.75,1.65 -0.75,-1.65 -1.65,-0.75 1.65,-0.75z" fill="currentColor"/></svg>
+        <div><div class="nm">Аниме</div><div class="sb">AniLiberty</div></div></div>
+      <div class="app" style="--c:var(--c-games)"><div class="idx"><span class="sq"></span><span class="n">05</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21,6H3c-1.1,0 -2,0.9 -2,2v8c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2zM11,13H8v3H6v-3H3v-2h3V8h2v3h3v2zM15.5,15c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM19.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S18.67,9 19.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z" fill="currentColor"/></svg>
+        <div><div class="nm">Игры</div><div class="sb">Moonlight · ПК</div></div></div>
+      <div class="app" style="--c:var(--c-web)"><div class="idx"><span class="sq"></span><span class="n">06</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM18.93,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2s0.06,1.34 0.14,2H4.26zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 -1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8H5.08c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 -1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14H9.66c-0.09,-0.66 -0.16,-1.32 -0.16,-2s0.07,-1.35 0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2s-0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 -4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2s-0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z" fill="currentColor"/></svg>
+        <div><div class="nm">Браузер</div><div class="sb">TV Bro</div></div></div>
+      <div class="app" style="--c:var(--c-air)"><div class="idx"><span class="sq"></span><span class="n">07</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,22h12l-6,-6zM21,3H3c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h4v-2H3V5h18v12h-4v2h4c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2z" fill="currentColor"/></svg>
+        <div><div class="nm">AirPlay</div><div class="sb">с iPhone и Mac</div></div></div>
+    </div>
+
+    <div class="abs foot u-mono">
+      <span class="key"><kbd>OK</kbd>открыть</span>
+      <span class="key"><kbd>≡</kbd>меню приложения</span>
+      <span class="sp"></span>
+      <span class="plate">ещё</span><span class="plate">звук</span><span class="plate">сон</span><span class="plate">настройки</span>
+    </div>
+  </div></div>
+</section>
+
+<section>
+  <div class="cap"><h2>ТВ · день</h2><span class="mono">фокус на «Кино» · та же сетка, светлая база</span></div>
+  <div class="tv"><div class="scr day">
+    <span class="cross" style="left:calc(var(--u)*20);top:calc(var(--u)*20)"></span>
+    <span class="cross" style="right:calc(var(--u)*20);top:calc(var(--u)*20)"></span>
+    <div class="abs topbar u-mono">
+      <span class="mark">STONEDTV_OS</span><span class="chip" style="background:#0E0F10;color:#E3E3DE">unit 01</span>
+      <span class="sp"></span>
+      <span class="chip"><span class="sq"></span>сеть</span>
+      <span class="chip">колонки · 64%</span>
+    </div>
+    <div class="abs clock">13:05</div>
+    <div class="abs dateline u-mono"><span><b>ПН</b> 01 ДЕК</span><span>БАНГКОК <b>+31°</b> облачно</span></div>
+    <div class="abs cont">
+      <div class="l" style="background:#0E0F10;color:var(--signal)">
+        <div class="u-mono" style="display:flex;justify-content:space-between"><span>▮ продолжить</span><span>youtube · 12:40 / 24:00</span></div>
+        <div class="ttl">Как устроен<br>проектор</div>
+        <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="r"><div class="art" style="background:repeating-linear-gradient(0deg,transparent 0 calc(var(--u)*12),rgba(0,0,0,.15) calc(var(--u)*12) calc(var(--u)*13)),linear-gradient(200deg,#FF4B2B 0 45%,#2A2B30 45%)"></div><span class="tag chip light u-mono">SmartTube</span></div>
+    </div>
+    <div class="abs apps">
+      <div class="app" style="--c:var(--c-yt)"><div class="idx"><span class="sq"></span><span class="n">01</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6,7.2c-0.2,-0.9 -0.9,-1.6 -1.8,-1.8C18.2,5 12,5 12,5s-6.2,0 -7.8,0.4c-0.9,0.2 -1.6,0.9 -1.8,1.8C2,8.8 2,12 2,12s0,3.2 0.4,4.8c0.2,0.9 0.9,1.6 1.8,1.8C5.8,19 12,19 12,19s6.2,0 7.8,-0.4c0.9,-0.2 1.6,-0.9 1.8,-1.8 0.4,-1.6 0.4,-4.8 0.4,-4.8s0,-3.2 -0.4,-4.8zM10,15V9l5.2,3L10,15z" fill="currentColor"/></svg><div><div class="nm">YouTube</div><div class="sb">SmartTube</div></div></div>
+      <div class="app" style="--c:var(--c-sp)"><div class="idx"><span class="sq"></span><span class="n">02</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.2,9.4C9.9,8.1 14.4,8.4 17.9,10.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7,12.7C10.1,11.8 13.7,12 16.6,13.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7.8,15.8C10.3,15.1 13,15.3 15.3,16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><div class="nm">Spotify</div><div class="sb">музыка</div></div></div>
+      <div class="app f" style="--c:var(--c-kino)"><div class="idx"><span class="sq"></span><span class="n">03</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4zM20,18H4V10h16v8z" fill="currentColor"/></svg><div><div class="nm">Кино</div><div class="sb">Lift · MSX</div></div></div>
+      <div class="app" style="--c:var(--c-anime)"><div class="idx"><span class="sq"></span><span class="n">04</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z M10.3,6h3.4l4.1,12h-3.1l-0.8,-2.5h-3.8l-0.8,2.5H6.2z M12,9.6l-1.15,3.6h2.3z" fill="currentColor" fill-rule="evenodd"/><path d="M20.2,0.6l0.75,1.65 1.65,0.75 -1.65,0.75 -0.75,1.65 -0.75,-1.65 -1.65,-0.75 1.65,-0.75z" fill="currentColor"/></svg><div><div class="nm">Аниме</div><div class="sb">AniLiberty</div></div></div>
+      <div class="app" style="--c:var(--c-games)"><div class="idx"><span class="sq"></span><span class="n">05</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21,6H3c-1.1,0 -2,0.9 -2,2v8c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2zM11,13H8v3H6v-3H3v-2h3V8h2v3h3v2zM15.5,15c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM19.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S18.67,9 19.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z" fill="currentColor"/></svg><div><div class="nm">Игры</div><div class="sb">Moonlight</div></div></div>
+      <div class="app" style="--c:var(--c-web)"><div class="idx"><span class="sq"></span><span class="n">06</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM18.93,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2s0.06,1.34 0.14,2H4.26zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 -1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8H5.08c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 -1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14H9.66c-0.09,-0.66 -0.16,-1.32 -0.16,-2s0.07,-1.35 0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2s-0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 -4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2s-0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z" fill="currentColor"/></svg><div><div class="nm">Браузер</div><div class="sb">TV Bro</div></div></div>
+      <div class="app" style="--c:var(--c-air)"><div class="idx"><span class="sq"></span><span class="n">07</span></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,22h12l-6,-6zM21,3H3c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h4v-2H3V5h18v12h-4v2h4c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2z" fill="currentColor"/></svg><div><div class="nm">AirPlay</div><div class="sb">с iPhone</div></div></div>
+    </div>
+    <div class="abs foot u-mono">
+      <span class="key"><kbd>OK</kbd>открыть</span><span class="key"><kbd>≡</kbd>меню приложения</span><span class="sp"></span>
+      <span class="plate">ещё</span><span class="plate">звук</span><span class="plate">сон</span><span class="plate">настройки</span>
+    </div>
+  </div></div>
+  <p>Днём «Продолжить» становится чёрным блоком с лаймовым текстом: на светлой базе лайм-заливка выгорает, а чёрный блок держит тот же вес.</p>
+</section>
+
+<section>
+  <div class="cap"><h2>Иконки</h2><span class="mono">прежний набор — узнаваемые силуэты приложений</span></div>
+  <div class="icons">
+    <div class="ic" style="--c:var(--c-yt)"><div class="ic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6,7.2c-0.2,-0.9 -0.9,-1.6 -1.8,-1.8C18.2,5 12,5 12,5s-6.2,0 -7.8,0.4c-0.9,0.2 -1.6,0.9 -1.8,1.8C2,8.8 2,12 2,12s0,3.2 0.4,4.8c0.2,0.9 0.9,1.6 1.8,1.8C5.8,19 12,19 12,19s6.2,0 7.8,-0.4c0.9,-0.2 1.6,-0.9 1.8,-1.8 0.4,-1.6 0.4,-4.8 0.4,-4.8s0,-3.2 -0.4,-4.8zM10,15V9l5.2,3L10,15z" fill="currentColor"/></svg></div><div class="ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6,7.2c-0.2,-0.9 -0.9,-1.6 -1.8,-1.8C18.2,5 12,5 12,5s-6.2,0 -7.8,0.4c-0.9,0.2 -1.6,0.9 -1.8,1.8C2,8.8 2,12 2,12s0,3.2 0.4,4.8c0.2,0.9 0.9,1.6 1.8,1.8C5.8,19 12,19 12,19s6.2,0 7.8,-0.4c0.9,-0.2 1.6,-0.9 1.8,-1.8 0.4,-1.6 0.4,-4.8 0.4,-4.8s0,-3.2 -0.4,-4.8zM10,15V9l5.2,3L10,15z" fill="currentColor"/></svg></div><span class="mono">YouTube</span></div>
+    <div class="ic" style="--c:var(--c-sp)"><div class="ic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.2,9.4C9.9,8.1 14.4,8.4 17.9,10.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7,12.7C10.1,11.8 13.7,12 16.6,13.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7.8,15.8C10.3,15.1 13,15.3 15.3,16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.2,9.4C9.9,8.1 14.4,8.4 17.9,10.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7,12.7C10.1,11.8 13.7,12 16.6,13.6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7.8,15.8C10.3,15.1 13,15.3 15.3,16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><span class="mono">Spotify</span></div>
+    <div class="ic" style="--c:var(--c-kino)"><div class="ic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4zM20,18H4V10h16v8z" fill="currentColor"/></svg></div><div class="ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4zM20,18H4V10h16v8z" fill="currentColor"/></svg></div><span class="mono">Кино</span></div>
+    <div class="ic" style="--c:var(--c-anime)"><div class="ic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z M10.3,6h3.4l4.1,12h-3.1l-0.8,-2.5h-3.8l-0.8,2.5H6.2z M12,9.6l-1.15,3.6h2.3z" fill="currentColor" fill-rule="evenodd"/><path d="M20.2,0.6l0.75,1.65 1.65,0.75 -1.65,0.75 -0.75,1.65 -0.75,-1.65 -1.65,-0.75 1.65,-0.75z" fill="currentColor"/></svg></div><div class="ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2.5a9.5,9.5 0,1 0,0.01 0z M10.3,6h3.4l4.1,12h-3.1l-0.8,-2.5h-3.8l-0.8,2.5H6.2z M12,9.6l-1.15,3.6h2.3z" fill="currentColor" fill-rule="evenodd"/><path d="M20.2,0.6l0.75,1.65 1.65,0.75 -1.65,0.75 -0.75,1.65 -0.75,-1.65 -1.65,-0.75 1.65,-0.75z" fill="currentColor"/></svg></div><span class="mono">Аниме</span></div>
+    <div class="ic" style="--c:var(--c-games)"><div class="ic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21,6H3c-1.1,0 -2,0.9 -2,2v8c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2zM11,13H8v3H6v-3H3v-2h3V8h2v3h3v2zM15.5,15c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM19.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S18.67,9 19.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z" fill="currentColor"/></svg></div><div class="ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21,6H3c-1.1,0 -2,0.9 -2,2v8c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2zM11,13H8v3H6v-3H3v-2h3V8h2v3h3v2zM15.5,15c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM19.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S18.67,9 19.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z" fill="currentColor"/></svg></div><span class="mono">Игры</span></div>
+    <div class="ic" style="--c:var(--c-web)"><div class="ic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM18.93,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2s0.06,1.34 0.14,2H4.26zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 -1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8H5.08c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 -1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14H9.66c-0.09,-0.66 -0.16,-1.32 -0.16,-2s0.07,-1.35 0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2s-0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 -4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2s-0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z" fill="currentColor"/></svg></div><div class="ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM18.93,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2s0.06,1.34 0.14,2H4.26zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 -1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8H5.08c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 -1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14H9.66c-0.09,-0.66 -0.16,-1.32 -0.16,-2s0.07,-1.35 0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2s-0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 -4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2s-0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z" fill="currentColor"/></svg></div><span class="mono">Браузер</span></div>
+    <div class="ic" style="--c:var(--c-air)"><div class="ic-a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,22h12l-6,-6zM21,3H3c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h4v-2H3V5h18v12h-4v2h4c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2z" fill="currentColor"/></svg></div><div class="ic-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6,22h12l-6,-6zM21,3H3c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h4v-2H3V5h18v12h-4v2h4c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2z" fill="currentColor"/></svg></div><span class="mono">AirPlay</span></div>
+  </div>
+  <p>Возвращаю те иконки, что тебе нравились: залитые формы, близкие к оригинальным значкам. Слева — блок в покое (иконка белая на графите), справа — в фокусе (чёрная на цвете приложения). Новые абстрактные знаки из первой версии презентации убраны.</p>
+</section>
+
+<section>
+  <div class="cap"><h2>Пульт</h2><span class="mono">тот же язык блоков · нажата ▲</span></div>
+  <div class="phones">
+    <div class="phone">
+      <div class="ph-head">
+        <div style="display:flex;justify-content:space-between"><span class="mono">подключено · 192.168.1.52</span><span class="mono">●</span></div>
+        <div class="dev">Проектор<br>tvzavr</div>
+        <div class="mono">сейчас · аниме · trigun 07</div>
+      </div>
+      <div class="ph-row">
+        <div class="ph-app" style="--c:var(--c-yt)"><i></i>youtube</div>
+        <div class="ph-app" style="--c:var(--c-sp)"><i></i>spotify</div>
+        <div class="ph-app" style="--c:var(--c-kino)"><i></i>кино</div>
+        <div class="ph-app" style="--c:var(--c-anime)"><i></i>аниме</div>
+      </div>
+      <div class="pad">
+        <div class="e"></div><div class="pressed">▲</div><div class="e"></div>
+        <div>◀</div><div class="ok">OK</div><div>▶</div>
+        <div class="e"></div><div>▼</div><div class="e"></div>
+      </div>
+      <div class="ph-vol"><div>− громк</div><div>▮▮▮▮▮▮▯▯▯</div><div>громк +</div></div>
+      <div class="ph-bar"><div>назад</div><div>домой</div><div class="mic">● голос</div></div>
+    </div>
+    <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <p><b>Крестовина из квадратов.</b> Пять отдельных блоков вместо круглого колеса: попадать большим пальцем легче, нажатие видно сразу (блок белеет).</p>
+      <p><b>OK — лаймовый.</b> Это единственный сигнал на экране пульта, как «Продолжить» на ТВ.</p>
+      <p><b>Шапка показывает, что играет.</b> Данные приходят из той же истории, что и полка на проекторе. Пульт и ОС говорят одно и то же.</p>
+      <p><b>Голос — красный блок YouTube.</b> Поиск голосом почти всегда идёт в YouTube, поэтому кнопка берёт его цвет.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="cap"><h2>Шрифт</h2><span class="mono">нажми вариант — вся страница и макеты переключатся</span></div>
+  <div class="fonts">
+    <button class="fc" type="button" id="font-tektur" data-f='"Tektur"' data-ds="1" data-dw="800" data-dx="78%">
+      <span class="mono">Tektur</span>
+      <span class="fs" style="font-family:"Tektur",sans-serif;font-weight:800;font-stretch:78%;font-size:calc(52px * 1)">22:47 Кино</span>
+      <span class="fs" style="font-family:"Tektur",sans-serif;font-weight:800;font-stretch:78%;font-size:calc(24px * 1)">Trigun Stampede · серия 07</span>
+      <span class="fd">квадратная геометрия, узкая ширина регулируется. Ближе всего к духу Marathon без копирования.</span>
+    </button>
+    <button class="fc on" type="button" id="font-sofia" data-f='"Sofia Sans Extra Condensed"' data-ds="1.3" data-dw="900" data-dx="100%">
+      <span class="mono">Sofia Sans Extra Condensed · выбран</span>
+      <span class="fs" style="font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:900;font-stretch:100%;font-size:calc(52px * 1.3)">22:47 Кино</span>
+      <span class="fs" style="font-family:"Sofia Sans Extra Condensed",sans-serif;font-weight:900;font-stretch:100%;font-size:calc(24px * 1.3)">Trigun Stampede · серия 07</span>
+      <span class="fd">высокий плакатный кондэнс. Много текста влезает в блок, часы выглядят как табло.</span>
+    </button>
+    <button class="fc" type="button" id="font-unbounded" data-f='"Unbounded"' data-ds="0.7" data-dw="800" data-dx="100%">
+      <span class="mono">Unbounded</span>
+      <span class="fs" style="font-family:"Unbounded",sans-serif;font-weight:800;font-stretch:100%;font-size:calc(52px * 0.7)">22:47 Кино</span>
+      <span class="fs" style="font-family:"Unbounded",sans-serif;font-weight:800;font-stretch:100%;font-size:calc(24px * 0.7)">Trigun Stampede · серия 07</span>
+      <span class="fd">широкий и круглый, очень громкий. Хорош для часов, тяжеловат для длинных названий.</span>
+    </button>
+    <button class="fc" type="button" id="font-dela" data-f='"Dela Gothic One"' data-ds="0.8" data-dw="400" data-dx="100%">
+      <span class="mono">Dela Gothic One</span>
+      <span class="fs" style="font-family:"Dela Gothic One",sans-serif;font-weight:400;font-stretch:100%;font-size:calc(52px * 0.8)">22:47 Кино</span>
+      <span class="fs" style="font-family:"Dela Gothic One",sans-serif;font-weight:400;font-stretch:100%;font-size:calc(24px * 0.8)">Trigun Stampede · серия 07</span>
+      <span class="fd">самый тяжёлый, почти штамп. Максимально «блочно», но плотнее читается с дивана.</span>
+    </button>
+    <button class="fc" type="button" id="font-rubik" data-f='"Rubik Mono One"' data-ds="0.62" data-dw="400" data-dx="100%">
+      <span class="mono">Rubik Mono One</span>
+      <span class="fs" style="font-family:"Rubik Mono One",sans-serif;font-weight:400;font-stretch:100%;font-size:calc(52px * 0.62)">22:47 Кино</span>
+      <span class="fs" style="font-family:"Rubik Mono One",sans-serif;font-weight:400;font-stretch:100%;font-size:calc(24px * 0.62)">Trigun Stampede · серия 07</span>
+      <span class="fd">моноширинные капсы, все буквы одной ширины. Самый «игровой интерфейс», длинные названия режет.</span>
+    </button>
+    <button class="fc" type="button" id="font-russo" data-f='"Russo One"' data-ds="0.85" data-dw="400" data-dx="100%">
+      <span class="mono">Russo One</span>
+      <span class="fs" style="font-family:"Russo One",sans-serif;font-weight:400;font-stretch:100%;font-size:calc(52px * 0.85)">22:47 Кино</span>
+      <span class="fs" style="font-family:"Russo One",sans-serif;font-weight:400;font-stretch:100%;font-size:calc(24px * 0.85)">Trigun Stampede · серия 07</span>
+      <span class="fd">мягкий спорт-техно, скруглённые углы. Самый спокойный из вариантов.</span>
+    </button>
+  </div>
+  <p>Подписи во всех вариантах остаются на Geist Mono капсом: они несут цифры и статусы, им нужна ровная ширина. Все шесть заголовочных шрифтов бесплатные (OFL) и с кириллицей.</p>
+</section>
+
+<section>
+  <h2>Что берём и что нет</h2>
+  <div class="rules">
+    <div class="rule" style="--k:var(--signal)"><h3>Берём</h3><p>Плоские сплошные плашки, сплит «цвет / картинка» с квадратным мостиком на шве, кресты-метки по углам, моно-подписи капсом, рамку-прицел вокруг выбранного.</p></div>
+    <div class="rule" style="--k:var(--c-yt)"><h3>Не берём</h3><p>Глитч-шум, десятки шрифтов, мелкий текст ради фактуры, декоративные цифры. Игроки ругали Marathon ровно за это — на проекторе с трёх метров это ещё хуже.</p></div>
+    <div class="rule" style="--k:var(--c-games)"><h3>Своё</h3><p>Цвет закреплён за приложением и одинаков на ТВ и в пульте. Метка-штрихкод несёт реальные данные: адрес проектора, сколько приложений, свободная память.</p></div>
+  </div>
+</section>
+
+<section class="src">
+  <h2>Референсы</h2>
+  <span class="mono">присланные</span>
+  <a href="https://www.simplysiddhant.com/work/marathon-alpha">Siddhant Singh — разбор и редизайн меню Marathon Alpha</a>
+  <a href="https://www.gameuidatabase.com/gameData.php?id=2605">Game UI Database — 101 экран Marathon</a>
+  <a href="https://magazine.artstation.com/2026/06/bungie-marathon-art-blast/">ArtStation — Bungie Marathon Art Blast</a>
+  <span class="mono" style="margin-top:10px">найденные дополнительно</span>
+  <a href="https://80.lv/articles/marathon-art-director-shares-the-team-s-creative-influences">80.lv — арт-директор Джозеф Кросс о влияниях: Wipeout, The Designers Republic, Mirror's Edge, Ghost in the Shell, F1 и MotoGP</a>
+  <a href="https://www.creativeboom.com/the-edit/wipeout-futurism-is-the-definitive-illustrated-history-of-the-cult-videogame/">WipEout Futurism — архив графики The Designers Republic</a>
+  <a href="https://teenage.engineering/products/op-1">Teenage Engineering OP-1 — цвет закреплён за функцией</a>
+  <a href="https://exanimus.artstation.com/projects/lK8XV">Mirror's Edge Catalyst FUI — тёмная база, яркие данные</a>
+  <a href="https://www.pcgamer.com/games/fps/marathon-ui-designer-declares-himself-the-fontslop-merchant-and-promises-bungie-will-never-remove-the-sauce-from-the-ui">PC Gamer — критика «fontslop» в интерфейсе Marathon</a>
+</section>
+
+</div>
+<script>
+document.querySelectorAll('.fc').forEach(function(b){b.addEventListener('click',function(){
+  var r=document.documentElement.style;
+  r.setProperty('--display',b.dataset.f+',"Russo One",system-ui,sans-serif');
+  r.setProperty('--ds',b.dataset.ds); r.setProperty('--dw',b.dataset.dw); r.setProperty('--dx',b.dataset.dx);
+  document.querySelectorAll('.fc').forEach(function(x){x.classList.toggle('on',x===b)});
+})});
+</script>

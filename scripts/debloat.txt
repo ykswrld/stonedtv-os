@@ -1,0 +1,63 @@
+# Packages install.sh disables with `pm disable-user --user 0`.
+# Nothing is deleted: ./restore.sh turns every one of them back on.
+# Packages that are not on the device are skipped. Add Wanbo's own packages here
+# after install.sh prints them (one per line, comment after the name is fine).
+
+com.google.android.tvlauncher            # stock Android TV home (replaced by Cube)
+com.google.android.apps.tv.launcherx     # Google TV home, if present
+com.google.android.tvrecommendations     # recommendation feed / ads on home
+com.google.android.backdrop              # ambient-mode slideshow
+com.google.android.videos                # Play Movies
+com.google.android.youtube.tv            # official YouTube with ads (SmartTube replaces it)
+com.google.android.youtube.tvmusic       # YouTube Music
+com.google.android.play.games            # Play Games
+com.google.android.tv.remote.service.feedback
+com.google.android.feedback              # crash/feedback reports
+
+# ── From Clean Your TV (github.com/Gathin23/cleanyourtv, MIT), list for
+#    "Skyworth 4K Google TV Stick": same firmware family (UKG3, Amlogic, com.sdt.*),
+#    tested there with HDMI, Wi-Fi, BT remote and playback still working.
+#    Kept on purpose: voice search (katniss), Chromecast (mediashell), OTA updates
+#    (com.sdt.ota), setup wizard (setupwraith), Prime Video, Play Store.
+
+# Google setup, ads and telemetry
+com.google.android.partnersetup
+com.google.android.onetimeinitializer
+com.android.tv.feedbackconsent
+com.android.adservices.api
+com.android.ondevicepersonalization.services
+com.android.federatedcompute.services
+android.autoinstalls.config.AMLSTBAndroid.device
+com.google.android.apps.tv.dreamx        # ambient mode screensaver
+com.android.dreams.basic                 # stock daydream
+com.google.android.tv.axel               # Google TV ambient art
+
+# Skyworth Digital test / log apps
+com.sdt.producttest
+com.sdt.deviceinfo
+com.sdt.customization
+com.oemservice
+com.oem.qa
+
+# Features a projector does not use
+com.android.virtualmachine.res
+com.android.nearby.halfsheet
+com.android.uwb.resources
+com.android.managedprovisioning
+com.android.companiondevicemanager
+com.android.dynsystem
+com.android.hotspot2.osulogin
+com.android.cameraextensions
+com.android.printspooler
+com.google.android.marvin.talkback       # accessibility; re-enable if TalkBack is needed
+com.android.sharedstoragebackup
+com.android.wallpaperbackup
+com.android.backupconfirm
+com.android.providers.userdictionary
+com.android.settings.intelligence
+com.android.providers.calendar
+com.android.providers.contacts
+com.google.android.syncadapters.calendar
+com.android.healthconnect.controller
+com.android.health.connect.backuprestore
+com.amlogic.voicesubtitle                # Amlogic live subtitle overlay. Persistent system app: disabling does not free RAM until reboot, and may not at all

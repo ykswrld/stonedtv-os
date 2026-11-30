@@ -1,0 +1,21 @@
+# build output
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+*.aab
+dist/
+
+# machine-specific / private
+# settings snapshot of the user's projector, used by restore.sh
+backups/
+# downloaded third-party APKs
+.apk-cache/
+# saved web page, not part of the project
+page.html
+.DS_Store
+*.keystore
+*.jks
+.idea/
+*.iml

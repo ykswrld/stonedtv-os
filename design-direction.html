@@ -1,0 +1,199 @@
+<title>STONEDTV_OS · DOT / PLATE / LIVE</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one long instrument sheet — thesis, then the OS, the remote, the system, the decisions. */
+:root{
+  --bg:#D9D4CC; --plate:#F5F2EE; --rule:#9C948A; --ink:#0E0E0E; --ink2:#46423E; --ink3:#5E5953; --red:#D71921;
+  --sans:"Geist",ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--plate:#262626;--rule:#474747;--ink:#EDEDED;--ink2:#A6A6A6;--ink3:#7A7A7A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--plate:#262626;--rule:#474747;--ink:#EDEDED;--ink2:#A6A6A6;--ink3:#7A7A7A;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:grid;gap:72px}
+.micro{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+h1{font-weight:700;font-size:clamp(44px,8vw,96px);line-height:.95;letter-spacing:-.02em;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 .u{color:var(--red)}
+h2{font-weight:700;font-size:clamp(28px,4vw,44px);letter-spacing:-.02em;margin:0;text-transform:uppercase}
+h3{font-weight:600;font-size:20px;margin:0}
+p{margin:0;max-width:64ch}
+.head{display:grid;gap:20px;border-top:2px solid var(--ink);padding-top:16px}
+.thesis{font-size:clamp(20px,2.4vw,28px);line-height:1.3;max-width:30ch;font-weight:600}
+.sec{display:grid;gap:24px}
+.sec>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;justify-content:space-between;border-top:2px solid var(--rule);padding-top:12px}
+.cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols>*{min-width:0}
+.rule{display:grid;gap:8px;border-top:1px solid var(--rule);padding-top:12px}
+.rule b{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.shot{display:grid;gap:10px}
+.shot svg{width:100%;height:auto;display:block}
+.tv{border:2px solid var(--rule)}
+.phones{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start}
+.phones .shot svg{max-width:360px;border:2px solid var(--rule);border-radius:28px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.chip{display:grid;gap:6px}
+.chip i{display:block;height:56px;border:1px solid var(--rule)}
+.chip span{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.type{display:grid;gap:14px}
+.type div{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:10px}
+.type em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);min-width:120px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:10px 12px 10px 0;border-top:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.tbl{overflow-x:auto}
+.flag{border:2px solid var(--red);padding:16px 18px;display:grid;gap:8px}
+.flag b{color:var(--red);font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+</style>
+
+<div class="wrap">
+  <section class="head">
+    <div class="micro">STONEDTV_OS · ДИЗАЙН-СИСТЕМА · v6 · ОС + ПУЛЬТ</div>
+    <h1>DOT / PLATE / LIVE<span class="u">_</span></h1>
+    <p class="thesis">Чёрный инструмент, который загорается, только когда что-то происходит.</p>
+    <div class="cols">
+      <div class="rule"><b>От Nothing — идея, а не только точки</b><p>У Glyph свет — это информация: загорается, когда что-то случилось, и гаснет, когда закончилось. Поэтому в покое экран монохромный и неподвижный, а красный появляется только у «живого»: идёт запись голоса, текст уходит на проектор, ошибка, сон вот-вот выключит проектор.</p></div>
+      <div class="rule"><b>От Marathon — три хода и всё</b><p>Один резкий скачок масштаба на экран. Плоские жёсткие плашки с инверсией. Одна своя форма — «укус» в углу размером с одну точку шрифта. Никаких HUD-уголков, полос «опасность», меток печати и кислотного зелёного.</p></div>
+      <div class="rule"><b>Подчёркивание — это бренд</b><p>Красное «_» в STONEDTV_OS — это и курсор системы: в коде сопряжения на телефоне и в тексте, который вы печатаете на проектор. На обоих устройствах знак бренда значит «система вас слушает».</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>ОС · главный экран</h2><span class="micro">1280×720 · проектор · 3 м</span></header>
+    <div class="shot"><svg class="tv" id="tvDark" viewBox="0 0 1280 720" role="img" aria-label="Главный экран, тёмная тема"></svg><span class="micro">Тёмная · в покое: ноль цвета. Фокус = инверсия + точечное кольцо</span></div>
+    <div class="shot"><svg class="tv" id="tvLight" viewBox="0 0 1280 720" role="img" aria-label="Главный экран, светлая тема"></svg><span class="micro">Светлая · тёплый серый вместо белого: стена не слепит, у плашек 2 px обводка</span></div>
+    <div class="shot"><svg class="tv" id="tvLive" viewBox="0 0 1280 720" role="img" aria-label="Главный экран, сон заканчивается"></svg><span class="micro">Живое состояние · сон ≤ 5 мин: считыватель становится красной плашкой с «укусом» — единственный красный на экране</span></div>
+    <div class="cols">
+      <div class="rule"><b>Форма = функция</b><p>Круг — уходит внутрь ТВ: приложения, голос, OK. Плашка — управляет системой: ЕЩЁ, ЗВУК, СОН, НАСТРОЙКИ. Плашка с «укусом» — система говорит. Других скруглений нет.</p></div>
+      <div class="rule"><b>Имена живут в одном месте</b><p>Подписей под плитками больше нет: имя выбранного пишется точками в считывателе, состояние справа. Номера 01–07 и точка «последнее» убраны — они ничего не сообщали.</p></div>
+      <div class="rule"><b>8 приложений, 4 плашки</b><p>AirPlay возвращается кругом. Проектор, Wi-Fi, Тема, DNS уходят в «Настройки» — на главном только то, чем пользуются каждый вечер.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Ещё · меню</h2><span class="micro">один скачок масштаба на экран</span></header>
+    <div class="shot"><svg class="tv" id="tvMore" viewBox="0 0 1280 720" role="img" aria-label="Экран Ещё"></svg><span class="micro">«ЕЩЁ» — единственный крупный заголовок во всей системе. Сетка 6 кругов, без подписей</span></div>
+    <div class="shot"><svg class="tv" id="tvSheet" viewBox="0 0 1280 720" role="img" aria-label="Меню таймера сна"></svg><span class="micro">Меню справа, плашка с «укусом», затемнение без размытия. Считыватель остаётся на месте</span></div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Пульт</h2><span class="micro">один экран · раскладка снизу вверх под большой палец</span></header>
+    <div class="phones">
+      <div class="shot"><svg id="phRest" viewBox="0 0 360 780" role="img" aria-label="Пульт в покое"></svg><span class="micro">В покое · считыватель показывает, что открыто на проекторе</span></div>
+      <div class="shot"><svg id="phMic" viewBox="0 0 360 780" role="img" aria-label="Пульт, идёт голос"></svg><span class="micro">Голос · микрофон и считыватель красные — это одно «живое» событие</span></div>
+      <div class="shot"><svg id="phPair" viewBox="0 0 360 780" role="img" aria-label="Сопряжение"></svg><span class="micro">Сопряжение · красное «_» — курсор в шести ячейках</span></div>
+    </div>
+    <div class="cols">
+      <div class="rule"><b>Одна экосистема</b><p>Те же цвета, шрифты, иконки и порядок приложений, тот же считыватель, то же меню с «укусом», тот же красный для тех же событий. Общий модуль кода для ОС и пульта.</p></div>
+      <div class="rule"><b>Под руку</b><p>«Назад» и «Домой» — у большого пальца, крестовина над ними, микрофон по центру. Приложения сверху: их нажимают раз за вечер.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Система</h2><span class="micro">токены · шрифты</span></header>
+    <div class="sw" id="swatches"></div>
+    <div class="type">
+      <div><em>DOT L · часы</em><svg id="dotSample" viewBox="0 0 600 70" style="width:min(600px,100%);height:auto"></svg></div>
+      <div><em>SECTION · Geist 700</em><span style="font-weight:700;font-size:56px;letter-spacing:-.02em;line-height:1">ЕЩЁ</span></div>
+      <div><em>TITLE · Geist 600</em><span style="font-weight:600;font-size:26px">Провожающая в последний путь Фрирен</span></div>
+      <div><em>BODY · Geist 400</em><span style="font-size:20px">Таймер сна, тема, сеть и звук — в одном меню.</span></div>
+      <div><em>LABEL · Geist Mono</em><span style="font-family:var(--mono);font-weight:500;font-size:18px;letter-spacing:.04em">[ OK — 30 МИН ] · ( 23 ) · S01E04 · 42 %</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2>Что меняется</h2><span class="micro">по сравнению с текущей версией</span></header>
+    <div class="tbl"><table>
+      <tr><th>Сейчас</th><th>Станет</th><th>Почему</th></tr>
+      <tr><td>Красная точка на кольце фокуса всегда</td><td>Кольцо без красного; красный только у живых событий</td><td>Красный, который горит всегда, перестаёт что-либо значить</td></tr>
+      <tr><td>Подписи, номера 01–07, точка «последнее»</td><td>Имя только в считывателе</td><td>Каждый знак должен нести информацию</td></tr>
+      <tr><td>8 круглых кнопок внизу</td><td>4 плашки: Ещё · Звук · Сон · Настройки</td><td>Форма показывает, что кнопка делает</td></tr>
+      <tr><td>Серые «негорящие» точки за часами</td><td>Только горящие точки</td><td>Чище; «негорящие» остаются у счётчиков</td></tr>
+      <tr><td>JetBrains Mono</td><td>Geist + Geist Mono (OFL), системный шрифт Nothing OS 5</td><td>Два шрифта + свой точечный, не больше</td></tr>
+      <tr><td>Пульт: всплывающие окна Android</td><td>То же меню с «укусом», что на ТВ</td><td>Одна экосистема</td></tr>
+    </table></div>
+    <div class="flag"><b>НУЖНО ВАШЕ РЕШЕНИЕ</b><p>Исследование и оба критика советуют убрать живой фон, зерно и стекло: плоский фон, ноль движения в покое. Это главный принцип Nothing («свет = информация»), плюс экономия ресурсов проектора. Но живой фон и лёгкое стекло вы просили сами. Варианты: убрать всё (по системе), оставить только неподвижное зерно, или оставить как есть.</p></div>
+  </section>
+</div>
+
+<script>
+const F={"g": {"0": ".###.|#...#|#..##|#.#.#|##..#|#...#|.###.", "1": "..#..|.##..|..#..|..#..|..#..|..#..|.###.", "2": ".###.|#...#|....#|...#.|..#..|.#...|#####", "3": "#####|...#.|..#..|...#.|....#|#...#|.###.", "4": "...#.|..##.|.#.#.|#..#.|#####|...#.|...#.", "5": "#####|#....|####.|....#|....#|#...#|.###.", "6": "..##.|.#...|#....|####.|#...#|#...#|.###.", "7": "#####|....#|...#.|..#..|.#...|.#...|.#...", "8": ".###.|#...#|#...#|.###.|#...#|#...#|.###.", "9": ".###.|#...#|#...#|.####|....#|...#.|.##..", "A": ".###.|#...#|#...#|#####|#...#|#...#|#...#", "B": "####.|#...#|#...#|####.|#...#|#...#|####.", "C": ".###.|#...#|#....|#....|#....|#...#|.###.", "D": "###..|#..#.|#...#|#...#|#...#|#..#.|###..", "E": "#####|#....|#....|####.|#....|#....|#####", "F": "#####|#....|#....|####.|#....|#....|#....", "G": ".###.|#...#|#....|#.###|#...#|#...#|.####", "H": "#...#|#...#|#...#|#####|#...#|#...#|#...#", "I": ".###.|..#..|..#..|..#..|..#..|..#..|.###.", "J": "..###|...#.|...#.|...#.|...#.|#..#.|.##..", "K": "#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#", "L": "#....|#....|#....|#....|#....|#....|#####", "M": "#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#", "N": "#...#|#...#|##..#|#.#.#|#..##|#...#|#...#", "O": ".###.|#...#|#...#|#...#|#...#|#...#|.###.", "P": "####.|#...#|#...#|####.|#....|#....|#....", "Q": ".###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#", "R": "####.|#...#|#...#|####.|#.#..|#..#.|#...#", "S": ".####|#....|#....|.###.|....#|....#|####.", "T": "#####|..#..|..#..|..#..|..#..|..#..|..#..", "U": "#...#|#...#|#...#|#...#|#...#|#...#|.###.", "V": "#...#|#...#|#...#|#...#|#...#|.#.#.|..#..", "W": "#...#|#...#|#...#|#.#.#|#.#.#|#.#.#|.#.#.", "X": "#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#", "Y": "#...#|#...#|.#.#.|..#..|..#..|..#..|..#..", "Z": "#####|....#|...#.|..#..|.#...|#....|#####", "Б": "#####|#....|#....|####.|#...#|#...#|####.", "Г": "#####|#....|#....|#....|#....|#....|#....", "Д": ".###.|.#.#.|.#.#.|.#.#.|.#.#.|#####|#...#", "Ж": "#.#.#|#.#.#|.###.|..#..|.###.|#.#.#|#.#.#", "З": ".###.|#...#|....#|..##.|....#|#...#|.###.", "И": "#...#|#...#|#..##|#.#.#|##..#|#...#|#...#", "Й": ".#.#.|..#..|#...#|#..##|#.#.#|##..#|#...#", "Л": "..###|.#..#|.#..#|.#..#|.#..#|.#..#|#...#", "П": "#####|#...#|#...#|#...#|#...#|#...#|#...#", "У": "#...#|#...#|#...#|.####|....#|#...#|.###.", "Ф": "..#..|.###.|#.#.#|#.#.#|#.#.#|.###.|..#..", "Ц": "#..#.|#..#.|#..#.|#..#.|#..#.|#####|....#", "Ч": "#...#|#...#|#...#|.####|....#|....#|....#", "Ш": "#.#.#|#.#.#|#.#.#|#.#.#|#.#.#|#.#.#|#####", "Щ": "#.#.#|#.#.#|#.#.#|#.#.#|#.#.#|#####|....#", "Ъ": "##...|.#...|.#...|.###.|.#..#|.#..#|.###.", "Ы": "#...#|#...#|#...#|##..#|#.#.#|#.#.#|##..#", "Ь": "#....|#....|#....|####.|#...#|#...#|####.", "Э": ".###.|#...#|....#|..###|....#|#...#|.###.", "Ю": "#..#.|#.#.#|#.#.#|###.#|#.#.#|#.#.#|#..#.", "Я": ".####|#...#|#...#|.####|..#.#|.#..#|#...#", "Ё": ".#.#.|.....|#####|#....|####.|#....|#####", "_": ".....|.....|.....|.....|.....|.....|#####", "-": ".....|.....|.....|#####|.....|.....|.....", ":": "..|##|##|..|##|##|..", ".": ".|.|.|.|.|.|#", "°": ".#.|#.#|.#.|...|...|...|...", "(": ".#|#.|#.|#.|#.|#.|.#", ")": "#.|.#|.#|.#|.#|.#|#.", "/": "....#|...#.|...#.|..#..|.#...|.#...|#....", "·": ".|.|.|#|.|.|.", "?": ".###.|#...#|....#|...#.|..#..|.....|..#..", "+": ".....|..#..|..#..|#####|..#..|..#..|.....", " ": "...|...|...|...|...|...|..."}, "a": {"А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P", "С": "C", "Т": "T", "Х": "X", "−": "-"}}, IC={"sleep": [{"d": "M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9 9,-4.03 9,-9c0,-0.46 -0.04,-0.92 -0.1,-1.36 -0.98,1.37 -2.58,2.26 -4.4,2.26 -2.98,0 -5.4,-2.42 -5.4,-5.4 0,-1.81 0.89,-3.42 2.26,-4.4 -0.44,-0.06 -0.9,-0.1 -1.36,-0.1z", "s": 0, "eo": false}], "spotify": [{"d": "M12,2.5a9.5,9.5 0,1 0,0.01 0z", "s": 2.0, "eo": false}, {"d": "M6.2,9.4C9.9,8.1 14.4,8.4 17.9,10.3", "s": 2.4, "eo": false}, {"d": "M7,12.7C10.1,11.8 13.7,12 16.6,13.6", "s": 2.1, "eo": false}, {"d": "M7.8,15.8C10.3,15.1 13,15.3 15.3,16.5", "s": 1.8, "eo": false}], "airplay": [{"d": "M6,22h12l-6,-6zM21,3H3c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h4v-2H3V5h18v12h-4v2h4c1.1,0 2,-0.9 2,-2V5c0,-1.1 -0.9,-2 -2,-2z", "s": 0, "eo": false}], "more": [{"d": "M4,8h4V4H4v4zM10,20h4v-4h-4v4zM4,20h4v-4H4v4zM4,14h4v-4H4v4zM10,14h4v-4h-4v4zM16,4v4h4V4h-4zM10,8h4V4h-4v4zM16,14h4v-4h-4v4zM16,20h4v-4h-4v4z", "s": 0, "eo": false}], "sound": [{"d": "M3,9v6h4l5,5V4L7,9H3zM16.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v8.05c1.48,-0.73 2.5,-2.25 2.5,-4.02zM14,3.23v2.06c2.89,0.86 5,3.54 5,6.71s-2.11,5.85 -5,6.71v2.06c4.01,-0.91 7,-4.49 7,-8.77s-2.99,-7.86 -7,-8.77z", "s": 0, "eo": false}], "games": [{"d": "M21,6H3c-1.1,0 -2,0.9 -2,2v8c0,1.1 0.9,2 2,2h18c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2zM11,13H8v3H6v-3H3v-2h3V8h2v3h3v2zM15.5,15c-0.83,0 -1.5,-0.67 -1.5,-1.5s0.67,-1.5 1.5,-1.5 1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5zM19.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S18.67,9 19.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z", "s": 0, "eo": false}], "theme": [{"d": "M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20V4c4.41,0 8,3.59 8,8s-3.59,8 -8,8z", "s": 0, "eo": false}], "cinema": [{"d": "M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4zM20,18H4V10h16v8z", "s": 0, "eo": false}], "wifi": [{"d": "M1,9l2,2c4.97,-4.97 13.03,-4.97 18,0l2,-2C16.93,2.93 7.08,2.93 1,9zM9,17l3,3 3,-3c-1.65,-1.66 -4.34,-1.66 -6,0zM5,13l2,2c2.76,-2.76 7.24,-2.76 10,0l2,-2C15.14,9.14 8.87,9.14 5,13z", "s": 0, "eo": false}], "torrent": [{"d": "M19,9h-4V3H9v6H5l7,7 7,-7zM5,18v2h14v-2H5z", "s": 0, "eo": false}], "settings": [{"d": "M3,17v2h6v-2H3zM3,5v2h10V5H3zM13,21v-2h8v-2h-8v-2h-2v6h2zM7,9v2H3v2h4v2h2V9H7zM21,13v-2H11v2h10zM15,9h2V7h4V5h-4V3h-2v6z", "s": 0, "eo": false}], "netflix": [{"d": "M7,3h3l4,10V3h3v18h-3l-4,-10v10H7z", "s": 0, "eo": false}], "anime": [{"d": "M12,2.5a9.5,9.5 0,1 0,0.01 0z M10.3,6h3.4l4.1,12h-3.1l-0.8,-2.5h-3.8l-0.8,2.5H6.2z M12,9.6l-1.15,3.6h2.3z", "s": 0, "eo": true}, {"d": "M20.2,0.6l0.75,1.65 1.65,0.75 -1.65,0.75 -0.75,1.65 -0.75,-1.65 -1.65,-0.75 1.65,-0.75z", "s": 0, "eo": false}], "projector": [{"d": "M12,7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5 5,-2.24 5,-5 -2.24,-5 -5,-5zM2,13h2c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1H2c-0.55,0 -1,0.45 -1,1s0.45,1 1,1zM20,13h2c0.55,0 1,-0.45 1,-1s-0.45,-1 -1,-1h-2c-0.55,0 -1,0.45 -1,1s0.45,1 1,1zM11,2v2c0,0.55 0.45,1 1,1s1,-0.45 1,-1V2c0,-0.55 -0.45,-1 -1,-1s-1,0.45 -1,1zM11,20v2c0,0.55 0.45,1 1,1s1,-0.45 1,-1v-2c0,-0.55 -0.45,-1 -1,-1s-1,0.45 -1,1z", "s": 0, "eo": false}], "browser": [{"d": "M12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM18.93,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2s0.06,1.34 0.14,2H4.26zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 -1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8H5.08c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 -1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14H9.66c-0.09,-0.66 -0.16,-1.32 -0.16,-2s0.07,-1.35 0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2s-0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 -4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2s-0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z", "s": 0, "eo": false}], "youtube": [{"d": "M21.6,7.2c-0.2,-0.9 -0.9,-1.6 -1.8,-1.8C18.2,5 12,5 12,5s-6.2,0 -7.8,0.4c-0.9,0.2 -1.6,0.9 -1.8,1.8C2,8.8 2,12 2,12s0,3.2 0.4,4.8c0.2,0.9 0.9,1.6 1.8,1.8C5.8,19 12,19 12,19s6.2,0 7.8,-0.4c0.9,-0.2 1.6,-0.9 1.8,-1.8 0.4,-1.6 0.4,-4.8 0.4,-4.8s0,-3.2 -0.4,-4.8zM10,15V9l5.2,3L10,15z", "s": 0, "eo": false}], "menu": [{"d": "M3,18h18v-2H3v2zM3,13h18v-2H3v2zM3,6v2h18V6H3z", "s": 0, "eo": false}], "play_pause": [{"d": "M3,5v14l9,-7zM14,5h3v14h-3zM19,5h3v14h-3z", "s": 0, "eo": false}], "mic": [{"d": "M12,14c1.66,0 2.99,-1.34 2.99,-3L15,5c0,-1.66 -1.34,-3 -3,-3S9,3.34 9,5v6c0,1.66 1.34,3 3,3zM17.3,11c0,3 -2.54,5.1 -5.3,5.1S6.7,14 6.7,11H5c0,3.41 2.72,6.23 6,6.72V21h2v-3.28c3.28,-0.48 6,-3.3 6,-6.72h-1.7z", "s": 0, "eo": false}], "mute": [{"d": "M16.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v2.21l2.45,2.45c0.03,-0.2 0.05,-0.41 0.05,-0.63zM19,12c0,0.94 -0.2,1.82 -0.54,2.64l1.51,1.51C20.63,14.91 21,13.5 21,12c0,-4.28 -2.99,-7.86 -7,-8.77v2.06c2.89,0.86 5,3.54 5,6.71zM4.27,3L3,4.27 7.73,9H3v6h4l5,5v-6.73l4.25,4.25c-0.67,0.52 -1.42,0.93 -2.25,1.18v2.06c1.38,-0.31 2.63,-0.95 3.69,-1.81L19.73,21 21,19.73l-9,-9L4.27,3zM12,4L9.91,6.09 12,8.18V4z", "s": 0, "eo": false}], "power": [{"d": "M13,3h-2v10h2L13,3zM17.83,5.17l-1.42,1.42C17.99,7.86 19,9.81 19,12c0,3.87 -3.13,7 -7,7s-7,-3.13 -7,-7c0,-2.19 1.01,-4.14 2.58,-5.42L6.17,5.17C4.23,6.82 3,9.26 3,12c0,4.97 4.03,9 9,9s9,-4.03 9,-9c0,-2.74 -1.23,-5.18 -3.17,-6.83z", "s": 0, "eo": false}], "back": [{"d": "M20,11H7.83l5.59,-5.59L12,4l-8,8 8,8 1.41,-1.41L7.83,13H20v-2z", "s": 0, "eo": false}], "vol_down": [{"d": "M18.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v8.05c1.48,-0.73 2.5,-2.25 2.5,-4.02zM5,9v6h4l5,5V4L9,9H5z", "s": 0, "eo": false}], "keyboard": [{"d": "M20,5H4c-1.1,0 -1.99,0.9 -1.99,2L2,17c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V7c0,-1.1 -0.9,-2 -2,-2zM11,8h2v2h-2V8zM11,11h2v2h-2v-2zM8,8h2v2H8V8zM8,11h2v2H8v-2zM7,13H5v-2h2v2zM7,10H5V8h2v2zM16,17H8v-2h8v2zM16,13h-2v-2h2v2zM16,10h-2V8h2v2zM19,13h-2v-2h2v2zM19,10h-2V8h2v2z", "s": 0, "eo": false}], "close": [{"d": "M19,6.41L17.59,5 12,10.59 6.41,5 5,6.41 10.59,12 5,17.59 6.41,19 12,13.41 17.59,19 19,17.59 13.41,12z", "s": 0, "eo": false}], "home": [{"d": "M10,20v-6h4v6h5v-8h3L12,3 2,12h3v8z", "s": 0, "eo": false}]};
+const NS='http://www.w3.org/2000/svg';
+const T={dark:{bg:'#000000',plate:'#262626',plate2:'#3A3A3A',rule:'#474747',ink:'#EDEDED',ink2:'#A6A6A6',ink3:'#7A7A7A',on:'#000000'},
+         light:{bg:'#D9D4CC',plate:'#F5F2EE',plate2:'#C4BDB3',rule:'#9C948A',ink:'#0E0E0E',ink2:'#46423E',ink3:'#5E5953',on:'#F5F2EE'}};
+const RED='#D71921';
+function el(p,n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+function glyph(c){c=c.toUpperCase();let g=F.g[c]||F.g[F.a[c]]||F.g['?'];return g.split('|')}
+function dotWidth(s,p){let w=0;for(const c of s){w+=(glyph(c)[0].length+1)*p}return w-p}
+function dots(svg,s,x,y,p,r,col,alignRight){if(alignRight)x-=dotWidth(s,p);const g=el(svg,'g',{fill:col});let cx=x;for(const c of s){const rows=glyph(c);rows.forEach((row,ri)=>{[...row].forEach((ch,ci)=>{if(ch==='#')el(g,'circle',{cx:cx+ci*p+p/2,cy:y+ri*p+p/2,r})})});cx+=(rows[0].length+1)*p}return cx}
+function txt(svg,s,x,y,o){const t=el(svg,'text',Object.assign({x,y,'font-family':o.mono?'Geist Mono, ui-monospace, monospace':'Geist, ui-sans-serif, sans-serif','font-size':o.size,'font-weight':o.w||400,fill:o.fill,'letter-spacing':o.ls||0},o.anchor?{'text-anchor':o.anchor}:{}));t.textContent=s;return t}
+function icon(svg,name,cx,cy,size,col){const g=el(svg,'g',{transform:`translate(${cx-size/2},${cy-size/2}) scale(${size/24})`});(IC[name]||[]).forEach(p=>{if(p.s)el(g,'path',{d:p.d,fill:'none',stroke:col,'stroke-width':p.s,'stroke-linecap':'round'});else el(g,'path',Object.assign({d:p.d,fill:col},p.eo?{'fill-rule':'evenodd'}:{}))})}
+function notchPlate(svg,x,y,w,h,n,fill,stroke){const d=`M${x} ${y}H${x+w-n}V${y+n}H${x+w}V${y+h}H${x}Z`;return el(svg,'path',Object.assign({d,fill},stroke?{stroke,'stroke-width':2}:{}))}
+function ring(svg,cx,cy,r,n,col,dotr){for(let i=0;i<n;i++){const a=-Math.PI/2+2*Math.PI*i/n;el(svg,'circle',{cx:cx+r*Math.cos(a),cy:cy+r*Math.sin(a),r:dotr,fill:col})}}
+function rectRing(svg,x,y,w,h,step,col,dotr){const pts=[];for(let i=x;i<=x+w;i+=step){pts.push([i,y],[i,y+h])}for(let j=y+step;j<y+h;j+=step){pts.push([x,j],[x+w,j])}pts.forEach(([a,b])=>el(svg,'circle',{cx:a,cy:b,r:dotr,fill:col}))}
+
+function rail(svg,c,y){const items=[['СЕТЬ','ЕСТЬ'],['BT','JBL GO 3'],['DNS','ВКЛ']];let x=1216;const g=[];for(let i=items.length-1;i>=0;i--){const [k,v]=items[i];const tv=txt(svg,v,x,y,{mono:1,size:18,w:500,fill:c.ink,ls:1.1,anchor:'end'});x-=v.length*11.6+10;txt(svg,k,x,y,{mono:1,size:18,w:500,fill:c.ink2,ls:1.1,anchor:'end'});x-=k.length*11.6+(i?30:0);if(i)txt(svg,'·',x+14,y,{mono:1,size:18,fill:c.ink2})}el(svg,'rect',{x:64,y:68,width:1152,height:2,fill:c.rule})}
+const APPS=['youtube','spotify','cinema','anime','games','torrent','browser','airplay'];
+function home(id,theme,opt={}){const svg=document.getElementById(id);const c=T[theme];el(svg,'rect',{width:1280,height:720,fill:c.bg});
+  rail(svg,c,56);
+  dots(svg,'21:47',64,112,18,7,c.ink);
+  txt(svg,'ПТ 27 НОЯБ',64,286,{mono:1,size:22,w:500,fill:c.ink2,ls:.9});
+  txt(svg,'СЕГОДНЯ +31°',1216,206,{mono:1,size:22,w:500,fill:c.ink,ls:.9,anchor:'end'});
+  txt(svg,'ЗАВТРА  +29°',1216,238,{mono:1,size:22,w:500,fill:c.ink2,ls:.9,anchor:'end'});
+  const shelf=opt.shelf; const cy=shelf?456:400;
+  if(shelf){[['Провожающая в последний путь Фрирен','S01E04 · 42 %',10],['Триган','S01E02 · 80 %',19],['Атака титанов','S02E01 · 12 %',3]].forEach(([t,m,lit],i)=>{const x=64+392*i;el(svg,'rect',{x,y:300,width:368,height:1,fill:c.rule});txt(svg,t.length>26?t.slice(0,25)+'…':t,x,330,{size:24,w:600,fill:c.ink});txt(svg,m,x,354,{mono:1,size:16,w:500,fill:c.ink2,ls:1});for(let k=0;k<24;k++)el(svg,'circle',{cx:x+3+k*15,cy:368,r:3,fill:k<lit?c.ink:c.plate2})})}
+  APPS.forEach((a,i)=>{const cx=136+144*i;const foc=i===(opt.focus??0)&&!opt.plateFocus;el(svg,'circle',Object.assign({cx,cy,r:56,fill:foc?c.ink:c.plate},(!foc&&theme==='light')?{stroke:c.rule,'stroke-width':2}:{}));icon(svg,a,cx,cy,48,foc?c.on:c.ink);if(foc)ring(svg,cx,cy,64,40,c.ink,2)});
+  const by=shelf?568:536;
+  const live=opt.live;
+  if(live){notchPlate(svg,64,by,728,64,16,RED);dots(svg,live[0],88,by+18,4,1.6,'#FFFFFF');txt(svg,live[1],768,by+40,{mono:1,size:22,w:500,fill:'#FFFFFF',ls:.9,anchor:'end'})}
+  else{const nm=opt.name||['YOUTUBE','SMARTTUBE'];dots(svg,nm[0],64,by+4,8,3,c.ink);txt(svg,nm[1],792,by+40,{mono:1,size:22,w:500,fill:c.ink2,ls:.9,anchor:'end'})}
+  ['more','sound','sleep','settings'].forEach((p,k)=>{const x=832+100*k;const foc=opt.plateFocus===k;el(svg,'rect',Object.assign({x,y:by,width:84,height:64,fill:foc?c.ink:c.plate},(!foc&&theme==='light')?{stroke:c.rule,'stroke-width':2}:{}));icon(svg,p,x+42,by+30,32,foc?c.on:c.ink);if(foc)rectRing(svg,x-6,by-6,96,76,10,c.ink,2);
+    if(p==='sleep'&&opt.sleepDots!=null){for(let d=0;d<12;d++)el(svg,'circle',{cx:x+9+d*6,cy:by+56,r:2,fill:d<opt.sleepDots?(foc?c.on:c.ink):c.plate2})}
+    if(p==='sound'&&opt.bt)el(svg,'rect',{x:x+70,y:by+8,width:6,height:6,fill:foc?c.on:c.ink})});
+  return svg}
+home('tvDark','dark',{bt:1});
+home('tvLight','light',{focus:2,name:['КИНО','LIFT · MSX'],bt:1});
+home('tvLive','dark',{plateFocus:2,live:['СОН 04:59','[ OK — ВЫКЛ ]'],sleepDots:1,bt:1,shelf:1});
+
+(function more(){const svg=document.getElementById('tvMore');const c=T.dark;el(svg,'rect',{width:1280,height:720,fill:c.bg});rail(svg,c,56);
+  txt(svg,'ЕЩЁ',60,164,{size:72,w:700,fill:c.ink,ls:-1.4});txt(svg,'( 9 )',232,164,{mono:1,size:18,w:500,fill:c.ink2,ls:1.1});
+  const names=['NETFLIX','GOOGLE PLAY','LEANKEYBOARD','LOCALSEND','MPVNOVA','VLC','НАСТРОЙКИ','AIRPLAY SERVER','KODI'];
+  const glyphs=[['netflix'],['NG'],['LE'],['LS'],['MP'],['VL'],['settings'],['airplay'],['KO']];
+  names.forEach((n,i)=>{const col=i%6,row=Math.floor(i/6);const cx=160+192*col,cy=256+128*row;const foc=i===0;el(svg,'circle',{cx,cy,r:48,fill:foc?c.ink:c.plate});
+    const g=glyphs[i][0];if(IC[g])icon(svg,g,cx,cy,40,foc?c.on:c.ink);else dots(svg,g,cx-(dotWidth(g,6))/2,cy-21,6,2.2,foc?c.on:c.ink);if(foc)ring(svg,cx,cy,56,36,c.ink,2)});
+  dots(svg,'NETFLIX',64,604,8,3,c.ink);txt(svg,'[ OK — ОТКРЫТЬ ]',1216,640,{mono:1,size:22,w:500,fill:c.ink2,ls:.9,anchor:'end'});})();
+
+(function sheet(){const svg=home('tvSheet','dark',{plateFocus:2,name:['СОН','[ OK — 30 МИН ]'],bt:1});const c=T.dark;
+  el(svg,'rect',{x:0,y:0,width:1280,height:520,fill:'#000',opacity:.72});el(svg,'rect',{x:792,y:520,width:488,height:200,fill:'#000',opacity:.72});
+  notchPlate(svg,832,36,384,648,16,c.plate);txt(svg,'СОН',856,72,{mono:1,size:18,w:500,fill:c.ink2,ls:1.1});txt(svg,'Таймер сна',856,108,{size:30,w:600,fill:c.ink});
+  const rows=[['Выкл',''],['15 мин',''],['30 мин','ДО 22:17'],['45 мин',''],['60 мин',''],['90 мин','']];rows.forEach(([r,v],i)=>{const y=136+64*i;el(svg,'rect',{x:856,y,width:336,height:1,fill:c.rule});const sel=i===2;if(sel){el(svg,'rect',{x:832,y:y+1,width:384,height:63,fill:c.ink});}txt(svg,r,880,y+41,{size:24,fill:sel?c.on:c.ink});if(i===0)el(svg,'rect',{x:860,y:y+27,width:10,height:10,fill:c.ink});if(v)txt(svg,v,1192,y+40,{mono:1,size:18,w:500,fill:sel?c.on:c.ink2,ls:1,anchor:'end'})});})();
+
+function phone(id,mode){const svg=document.getElementById(id);const c=T.dark;el(svg,'rect',{width:360,height:780,fill:c.bg,rx:28});
+  txt(svg,'21:47',28,26,{mono:1,size:12,fill:c.ink2});
+  // rail
+  dots(svg,'S',20,46,3,1.1,c.ink);el(svg,'rect',{x:38,y:62,width:10,height:3,fill:mode==='mic'?RED:c.ink3});
+  txt(svg,mode==='pair'?'НУЖНО СОПРЯЖЕНИЕ':'TVZAVR2000RAWR · СВЯЗЬ ЕСТЬ',60,64,{mono:1,size:12,w:500,fill:c.ink2,ls:.7});icon(svg,'menu',326,58,22,c.ink);el(svg,'rect',{x:20,y:84,width:320,height:1,fill:c.rule});
+  if(mode==='pair'){txt(svg,'Код на экране проектора',20,150,{size:20,w:600,fill:c.ink});const code=['7','F','D','',''];for(let i=0;i<6;i++){const x=20+i*54;notchPlate(svg,x,180,44,64,8,c.plate);if(code[i])dots(svg,code[i],x+8,192,5.2,2.1,c.ink);if(i===3)el(svg,'rect',{x:x+10,y:232,width:24,height:4,fill:RED})}
+    txt(svg,'6 СИМВОЛОВ · 0–9 A–F',20,276,{mono:1,size:12,w:500,fill:c.ink2,ls:.7});
+    const keys='1 2 3 4 5 6 7 8 9 A 0 B C D E F'.split(' ');keys.forEach((k,i)=>{const col=i%4,row=Math.floor(i/4);const x=20+col*82,y=420+row*72;el(svg,'rect',{x,y,width:74,height:60,fill:c.plate});txt(svg,k,x+37,y+38,{mono:1,size:20,w:500,fill:c.ink,anchor:'middle'})});return}
+  // readout
+  if(mode==='mic'){notchPlate(svg,20,100,320,48,8,RED);dots(svg,'ГОВОРИТЕ',34,113,3,1.2,'#fff');for(let i=0;i<5;i++)el(svg,'circle',{cx:280+i*11,cy:124,r:3.2,fill:i<3?'#fff':'rgba(255,255,255,.35)'})}
+  else{dots(svg,'YOUTUBE',20,113,3,1.2,c.ink);txt(svg,'ИГРАЕТ',340,130,{mono:1,size:12,w:500,fill:c.ink2,ls:.7,anchor:'end'})}
+  // apps 4x2
+  const names=['YouTube','Spotify','Кино','Аниме','Игры','Торренты','Браузер','AirPlay'];APPS.forEach((a,i)=>{const col=i%4,row=Math.floor(i/4);const cx=20+40+col*80,cy=190+row*88;el(svg,'circle',{cx,cy,r:26,fill:c.plate});icon(svg,a,cx,cy,26,c.ink);txt(svg,names[i].toUpperCase(),cx,cy+44,{mono:1,size:10,w:500,fill:c.ink2,ls:.5,anchor:'middle'})});
+  // media row
+  const my=392;el(svg,'rect',{x:60,y:my-32,width:64,height:64,fill:c.plate});icon(svg,'play_pause',92,my,26,c.ink);
+  el(svg,'circle',{cx:180,cy:my,r:36,fill:mode==='mic'?RED:c.plate});icon(svg,'mic',180,my,28,mode==='mic'?'#fff':c.ink);
+  el(svg,'rect',{x:236,y:my-32,width:64,height:64,fill:c.plate});icon(svg,'keyboard',268,my,26,c.ink);
+  // dpad
+  const dc=[180,548],R=120;el(svg,'circle',{cx:dc[0],cy:dc[1],r:R,fill:c.plate});ring(svg,dc[0],dc[1],R*0.94,40,c.rule,2.2);
+  [[0,-1],[1,0],[0,1],[-1,0]].forEach(([ox,oy])=>{const rr=R*0.72,s=8;const px=-oy,py=ox;[[0,0],[-s,s],[-s,-s]].forEach(([a,b])=>el(svg,'circle',{cx:dc[0]+ox*(rr+a)+px*b,cy:dc[1]+oy*(rr+a)+py*b,r:3,fill:c.ink}))});
+  el(svg,'circle',{cx:dc[0],cy:dc[1],r:R*0.35,fill:c.ink});el(svg,'circle',{cx:dc[0]-7,cy:dc[1],r:2.6,fill:c.on});el(svg,'circle',{cx:dc[0]+7,cy:dc[1],r:2.6,fill:c.on});
+  // nav
+  [['back','НАЗАД',20],['home','ДОМ',188]].forEach(([g,l,x])=>{el(svg,'rect',{x,y:688,width:152,height:56,fill:c.plate});icon(svg,g,x+40,716,24,c.ink);txt(svg,l,x+62,721,{mono:1,size:14,w:500,fill:c.ink,ls:.6})});}
+phone('phRest','rest');phone('phMic','mic');phone('phPair','pair');
+
+(function sw(){const box=document.getElementById('swatches');[['BG','#000000','#D9D4CC'],['PLATE','#262626','#F5F2EE'],['RULE','#474747','#9C948A'],['INK','#EDEDED','#0E0E0E'],['INK 2','#A6A6A6','#46423E'],['RED · LIVE','#D71921','#D71921']].forEach(([n,d,l])=>{const e=document.createElement('div');e.className='chip';e.innerHTML=`<i style="background:linear-gradient(90deg,${d} 50%,${l} 50%)"></i><span>${n}</span><span style="color:var(--ink2)">${d} / ${l}</span>`;box.appendChild(e)})})();
+(function(){const svg=document.getElementById('dotSample');const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#0E0E0E';dots(svg,'STONEDTV',4,4,8,3.1,ink);const x=dots(svg,'',0,0,8,3,ink);dots(svg,'_',4+dotWidth('STONEDTV',8)+8,4,8,3.1,RED);dots(svg,'OS',4+dotWidth('STONEDTV_',8)+16,4,8,3.1,ink)})();
+</script>

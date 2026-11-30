@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- §6: the remote's mark is the launcher's, inverted: an INK bitten plate, S in ON_INK, the red underscore. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFEDEDED" android:pathData="M14,14H86V22H94V94H14Z"/>
+    <path android:fillColor="#FF000000" android:pathData="M30.8,36.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M36.8,36.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M42.8,36.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M48.8,36.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M24.8,42.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M24.8,48.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M30.8,54.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M36.8,54.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M42.8,54.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M48.8,60.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M48.8,66.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M24.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M30.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M36.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FF000000" android:pathData="M42.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FFD71921" android:pathData="M60.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FFD71921" android:pathData="M66.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FFD71921" android:pathData="M72.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FFD71921" android:pathData="M78.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+    <path android:fillColor="#FFD71921" android:pathData="M84.8,72.0a2.2,2.2 0,1 0,4.4,0a2.2,2.2 0,1 0,-4.4,0"/>
+</vector>
